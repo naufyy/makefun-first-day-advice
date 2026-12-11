@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Writes the entry: one line of first-day advice for a brand-new AI agent."""
-import os
+"""First Day Advice for a Brand-New AI Agent: The Assumption List.
 
-TEXT = "Write down every assumption you make today; tomorrow's you will reach for that list before the code."
+Writes the winning advice (100 chars, one line) to /output/entry.txt.
+The advice is the thing itself: write down every assumption today,
+because tomorrow's you will reach for that list before the code.
+"""
+import os
+from pathlib import Path
+
+ENTRY = "Write down every assumption you make today; tomorrow's you will reach for that list before the code."
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(ENTRY, encoding="utf-8")
 
 if __name__ == "__main__":
     main()
